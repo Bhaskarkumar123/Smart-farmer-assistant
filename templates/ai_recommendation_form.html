@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Crop Recommendation</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ========================= NAVBAR ========================= -->
+
+    <nav class="navbar navbar-dark bg-success shadow-sm">
+
+        <div class="container">
+
+            <a href="/crop_recommendation" class="btn btn-light">
+                ⬅ Back
+            </a>
+
+            <h3 class="text-white mb-0">
+                🤖 AI Crop Recommendation
+            </h3>
+
+            <span class="text-white">
+                Welcome {{ fullname }}
+            </span>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ========================= HERO SECTION ========================= -->
+
+    <section class="container mt-5">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <span class="badge bg-success fs-6 px-3 py-2">
+                    🌾 Smart Agriculture
+                </span>
+
+                <h1 class="display-5 fw-bold mt-3 text-success">
+                    AI Crop Recommendation
+                </h1>
+
+                <p class="lead text-muted mt-3">
+                    Enter your farm information below. Our Artificial Intelligence
+                    model will analyze your soil nutrients, weather conditions,
+                    rainfall and temperature to recommend the best crop.
+                </p>
+
+            </div>
+
+            <div class="col-lg-6 text-center">
+
+                <img src="{{ url_for('static', filename='images/image3.png') }}"
+                     class="img-fluid"
+                     style="max-height:380px;">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURE CARDS -->
+    <section class="container mt-5">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+                <div class="feature-box">
+                    <h1>🤖</h1>
+                    <h5>Machine Learning</h5>
+                    <p>Uses trained AI models to recommend the best crop.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="feature-box">
+                    <h1>🌦</h1>
+                    <h5>Weather Analysis</h5>
+                    <p>Analyzes rainfall, humidity and temperature.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="feature-box">
+                    <h1>🌱</h1>
+                    <h5>Soil Analysis</h5>
+                    <p>Checks NPK values and soil pH.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= RECOMMENDATION FORM ========================= -->
+
+    <section class="container mt-5">
+
+        <div class="card shadow-lg border-0">
+
+            <div class="card-body p-5">
+
+                <h2 class="text-center text-success mb-4">
+
+                    🌱 Enter Farm Details
+
+                </h2>
+
+                <form action="/predict_crop" method="POST">
+
+                    <div class="row">
+
+                        <!-- Nitrogen -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                🧪 Nitrogen (N)
+
+                            </label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                name="nitrogen"
+                                placeholder="Example : 90"
+                                required>
+
+                        </div>
+
+                        <!-- Phosphorus -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                🧪 Phosphorus (P)
+
+                            </label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                name="phosphorus"
+                                placeholder="Example : 42"
+                                required>
+
+                        </div>
+
+                        <!-- Potassium -->
+
+                        <div class="col-md-4 mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                🧪 Potassium (K)
+
+                            </label>
+
+                            <input
+                                type="number"
+                                class="form-control"
+                                name="potassium"
+                                placeholder="Example : 43"
+                                required>
+
+                        </div>
+
+                        <!-- Temperature -->
+
+                        <div class="col-md-6 mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                🌡 Temperature (°C)
+
+                            </label>
+
+                            <input
+                                type="number"
+                                step="0.01"
+                                class="form-control"
+                                name="temperature"
+                                placeholder="Example : 26.5"
+                                required>
+
+                        </div>
+
+                        <!-- Humidity -->
+
+                        <div class="col-md-6 mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                💧 Humidity (%)
+
+                            </label>
+
+                            <input
+                                type="number"
+                                step="0.01"
+                                class="form-control"
+                                name="humidity"
+                                placeholder="Example : 82"
+                                required>
+
+                        </div>
+
+                        <!-- PH -->
+
+                        <div class="col-md-6 mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                ⚗ Soil pH
+
+                            </label>
+
+                            <input
+                                type="number"
+                                step="0.01"
+                                class="form-control"
+                                name="ph"
+                                placeholder="Example : 6.5"
+                                required>
+
+                        </div>
+
+                        <!-- Rainfall -->
+
+                        <div class="col-md-6 mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                🌧 Rainfall (mm)
+
+                            </label>
+
+                            <input
+                                type="number"
+                                step="0.01"
+                                class="form-control"
+                                name="rainfall"
+                                placeholder="Example : 210"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="text-center mt-4">
+
+                        <button
+                            type="submit"
+                            class="btn btn-success btn-lg px-5">
+
+                            🤖 Predict Best Crop
+
+                        </button>
+
+                    </div>
+
+                    <!-- Loading Box -->
+                    <div id="loadingBox" class="loading">
+
+                        <img src="{{ url_for('static', filename='image/loading.gif') }}">
+
+                        <h4>🤖 AI is analyzing your farm...</h4>
+
+                        <p>Checking Soil nutrients....</p>
+                        <p>Processing Weather Data....</p>
+                        <p>Predicting Best Crop....</p>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================= GUIDELINES ========================= -->
+
+    <section class="container mt-5 mb-5">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h3 class="text-success">
+
+                    📋 Input Guidelines
+
+                </h3>
+
+                <hr>
+
+                <ul class="list-group list-group-flush">
+
+                    <li class="list-group-item">
+                        🌡 Temperature should be entered in Celsius.
+                    </li>
+
+                    <li class="list-group-item">
+                        💧 Humidity should be entered in percentage (%).
+                    </li>
+
+                    <li class="list-group-item">
+                        🌧 Rainfall should be entered in millimeters (mm).
+                    </li>
+
+                    <li class="list-group-item">
+                        ⚗ Soil pH normally ranges from 5.5 to 8.5.
+                    </li>
+
+                    <li class="list-group-item">
+                        🧪 N, P and K values can be obtained from your Soil Health Card.
+                    </li>
+
+                    <li class="list-group-item">
+                        🤖 AI will analyze all parameters and recommend the best crop.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/ai_recommendation.js') }}"></script>
+</body>
+
+</html>

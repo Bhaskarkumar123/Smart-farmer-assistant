@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<title>Analytics Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-success">
+    <div class="container">
+        <a href="/dashboard" class="btn btn-light">⬅ Dashboard</a>
+        <h3 class="text-white">📈 Analytics Dashboard</h3>
+    </div>
+
+</nav>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card shadow text-center p-3">
+                <h5>Total Predictions</h5>
+                <h2>{{ total_predictions }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow text-center p-3">
+                <h5>Total Users</h5>
+                <h2>{{ total_users }}</h2>
+            </div>
+        </div>
+
+    <div class="col-md-3">
+        <div class="card shadow text-center p-3">
+            <h5>Total Diseases</h5>
+            <h2>{{ total_diseases }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow text-center p-3">
+            <h5>🔥 Most Detected</h5>
+            <h6>{{ top_disease }}</h6>
+        </div>
+    </div>
+</div>
+
+<br>
+
+<!-- ========================= -->
+<!-- Row 1 -->
+<!-- ========================= -->
+
+<div class="row">
+
+    <div class="col-md-6 d-flex justify-content-center mb-4">
+
+        <div class="card shadow p-3" style="width:85%;">
+
+            <h4 class="text-center">🥧 Disease Distribution</h4>
+
+            <div style="height:300px;">
+                <canvas id="pieChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6 d-flex justify-content-center mb-4">
+
+        <div class="card shadow p-3" style="width:95%;">
+
+            <h4 class="text-center">📊 Disease Frequency</h4>
+
+            <div style="height:300px;">
+                <canvas id="barChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- Row 2 -->
+<!-- ========================= -->
+
+<div class="row">
+
+    <div class="col-md-6 d-flex justify-content-center mb-4">
+
+        <div class="card shadow p-3" style="width:85%;">
+
+            <h4 class="text-center">🟢 Disease Percentage</h4>
+
+            <div style="height:300px;">
+                <canvas id="doughnutChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6 d-flex justify-content-center mb-4">
+
+        <div class="card shadow p-3" style="width:95%;">
+
+            <h4 class="text-center">📉 Top Disease Ranking</h4>
+
+            <div style="height:300px;">
+                <canvas id="horizontalChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- Row 3 -->
+<!-- ========================= -->
+
+<div class="row">
+
+    <div class="col-md-8 mx-auto">
+
+        <div class="card shadow p-3">
+
+            <h4 class="text-center">📈 Monthly Predictions</h4>
+
+            <div style="height:280px;">
+                <canvas id="lineChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const labels = {{ labels|tojson }};
+const values = {{ values|tojson }};
+
+const monthLabels = {{ month_labels|tojson }};
+const monthValues = {{ month_values|tojson }};
+
+
+// ================= PIE CHART =================
+
+new Chart(document.getElementById("pieChart"), {
+
+    type: "pie",
+
+    data: {
+        labels: labels,
+        datasets: [{
+            data: values
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+
+});
+
+
+// ================= BAR CHART =================
+
+new Chart(document.getElementById("barChart"), {
+
+    type: "bar",
+
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Predictions",
+            data: values,
+            backgroundColor: "#28a745"
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+
+});
+
+
+// ================= LINE CHART =================
+
+new Chart(document.getElementById("lineChart"), {
+
+    type: "line",
+
+    data: {
+        labels: monthLabels,
+        datasets: [{
+            label: "Monthly Predictions",
+            data: monthValues,
+            borderColor: "#28a745",
+            fill: false,
+            tension: 0.3
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+
+});
+
+
+// ================= DOUGHNUT CHART =================
+
+new Chart(document.getElementById("doughnutChart"), {
+
+    type: "doughnut",
+
+    data: {
+        labels: labels,
+        datasets: [{
+            data: values,
+            backgroundColor: [
+                "#4CAF50",
+                "#FF9800",
+                "#2196F3",
+                "#E91E63",
+                "#9C27B0",
+                "#00BCD4",
+                "#FFC107",
+                "#3F51B5",
+                "#009688",
+                "#795548"
+            ]
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: "bottom"
+            }
+        }
+    }
+
+});
+
+
+// ================= HORIZONTAL BAR =================
+
+new Chart(document.getElementById("horizontalChart"), {
+
+    type: "bar",
+
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Predictions",
+            data: values,
+            backgroundColor: "#198754"
+        }]
+    },
+
+    options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+
+});
+<!-- Auto Refresh Every 10 Seconds -->
+
+setInterval(function(){
+    location.reload();
+},10000);
+
+</script>
+
+<div id="google_translate_element" style="display:none;"></div>
+
+<script>
+    function googleTranslateElementInit(){
+    new google.translate.TranslateElement({
+    pageLanguage:'en',
+    includedLanguages:'en,hi,mr,bn,gu',
+    autoDisplay:false},'google_translate_element');
+    }
+</script>
+
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script>
+    window.onload=function(){
+    let lang=localStorage.getItem("language");
+    if(lang){
+    setTimeout(function(){
+    let combo=document.querySelector(".goog-te-combo");
+    if(combo){
+    combo.value=lang;
+    combo.dispatchEvent(new Event("change"));}},1000);
+    }
+    }
+</script>
+
+</body>
+</html>

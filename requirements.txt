@@ -1,0 +1,7 @@
+Flask
+Flask-MySQLdb
+google-generativeai
+python-dotenv
+Pillow
+opencv-python
+numpy

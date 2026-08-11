@@ -1,0 +1,13 @@
+{
+    "pageTitle":"🌿 AI Disease Detection",
+    "upload":"Upload Leaf Image",
+    "predict":"Predict Disease",
+    "voice":"🔊 Read Result",
+    "result":"Prediction Result",
+    "symptoms":"Symptoms",
+    "treatment":"Treatment",
+    "prevention":"Prevention",
+    "severity":"Severity",
+    "fungicide":"Recommended Fungicide",
+    "organic":"Organic Solution"
+}

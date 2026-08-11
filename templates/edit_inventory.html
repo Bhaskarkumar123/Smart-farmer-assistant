@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Inventory</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        body{
+
+            background:#F4F8FB;
+
+        }
+
+        .navbar{
+
+            background:#2E7D32;
+
+        }
+
+        .main-card{
+
+            border-radius:20px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-dark shadow">
+
+<div class="container">
+
+<a href="/inventory"
+class="btn btn-light">
+
+⬅ Back
+
+</a>
+
+<h3 class="text-white">
+
+✏ Edit Inventory
+
+</h3>
+
+<span></span>
+
+</div>
+
+</nav>
+
+<div class="container mt-5">
+
+<div class="card shadow main-card">
+
+<div class="card-header bg-warning">
+
+<h3 class="mb-0">
+
+Update Inventory Item
+
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<form action="/update_inventory/{{ item.id }}"
+      method="POST">
+
+<div class="row">
+
+<!-- Item Name -->
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+Item Name
+
+</label>
+
+<input
+
+type="text"
+
+name="item_name"
+
+class="form-control"
+
+value="{{ item.item_name }}"
+
+required>
+
+</div>
+
+<!-- Category -->
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+Category
+
+</label>
+
+<select
+
+name="category"
+
+class="form-select">
+
+<option {% if item.category=="Seeds" %}selected{% endif %}>Seeds</option>
+
+<option {% if item.category=="Fertilizer" %}selected{% endif %}>Fertilizer</option>
+
+<option {% if item.category=="Pesticide" %}selected{% endif %}>Pesticide</option>
+
+<option {% if item.category=="Equipment" %}selected{% endif %}>Equipment</option>
+
+<option {% if item.category=="Irrigation" %}selected{% endif %}>Irrigation</option>
+
+<option {% if item.category=="Others" %}selected{% endif %}>Others</option>
+
+</select>
+
+</div>
+
+<!-- Quantity -->
+
+<div class="col-md-4 mb-3">
+
+<label class="form-label">
+
+Quantity
+
+</label>
+
+<input
+
+type="number"
+
+step="0.01"
+
+name="quantity"
+
+class="form-control"
+
+value="{{ item.quantity }}"
+
+required>
+
+</div>
+
+<!-- Unit -->
+
+<div class="col-md-4 mb-3">
+
+<label class="form-label">
+
+Unit
+
+</label>
+
+<select
+
+name="unit"
+
+class="form-select">
+
+<option {% if item.unit=="KG" %}selected{% endif %}>KG</option>
+
+<option {% if item.unit=="Bags" %}selected{% endif %}>Bags</option>
+
+<option {% if item.unit=="Bottles" %}selected{% endif %}>Bottles</option>
+
+<option {% if item.unit=="Packets" %}selected{% endif %}>Packets</option>
+
+<option {% if item.unit=="Pieces" %}selected{% endif %}>Pieces</option>
+
+<option {% if item.unit=="Liters" %}selected{% endif %}>Liters</option>
+
+</select>
+
+</div>
+
+<!-- Status -->
+
+<div class="col-md-4 mb-3">
+
+<label class="form-label">
+
+Status
+
+</label>
+
+<select
+
+name="status"
+
+class="form-select">
+
+<option {% if item.status=="Available" %}selected{% endif %}>Available</option>
+
+<option {% if item.status=="Low Stock" %}selected{% endif %}>Low Stock</option>
+
+<option {% if item.status=="Out of Stock" %}selected{% endif %}>Out of Stock</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="text-center mt-4">
+
+<button
+class="btn btn-success btn-lg px-5">
+
+💾 Update Inventory
+
+</button>
+
+<a href="/inventory"
+class="btn btn-secondary btn-lg px-5 ms-3">
+
+Cancel
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

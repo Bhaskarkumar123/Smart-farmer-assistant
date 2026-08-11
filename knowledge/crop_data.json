@@ -1,0 +1,25 @@
+{
+    "rice": {
+        "season": "Kharif",
+        "soil": "Clay Loam Soil",
+        "temperature": "20°C - 35°C",
+        "water": "High Water Requirement",
+        "tips": [
+            "Use certified seeds",
+            "Maintain irrigation",
+            "Apply balanced fertilizer"
+        ]
+    },
+
+    "wheat": {
+        "season": "Rabi",
+        "soil": "Loamy Soil",
+        "temperature": "15°C - 25°C",
+        "water": "Medium",
+        "tips": [
+            "Sow on time",
+            "Avoid waterlogging",
+            "Use quality seeds"
+        ]
+    }
+}

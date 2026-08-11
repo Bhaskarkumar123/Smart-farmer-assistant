@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Nearby Agriculture Centers</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+
+<div class="container">
+
+<a href="/dashboard" class="btn btn-light">
+
+⬅ Back
+
+</a>
+
+<h3 class="text-white">
+
+📍 Nearby Agriculture Centers
+
+</h3>
+
+<span class="text-white">
+
+Welcome {{ fullname }}
+
+</span>
+
+</div>
+
+</nav>
+
+<div class="container py-5">
+
+<div class="text-center mb-5">
+
+<h1 class="page-title">
+
+🌾 Farmer Support Centers
+
+</h1>
+
+<p class="page-subtitle">
+
+Find important agriculture support offices near your location.
+
+</p>
+
+</div>
+
+<div class="row justify-content-center mb-5">
+
+<div class="col-md-8">
+
+<input
+
+type="text"
+
+id="searchCenter"
+
+class="form-control search-box"
+
+placeholder="Search Agriculture Center...">
+
+</div>
+
+</div>
+
+<div class="row" id="centerContainer">
+
+<!-- Agriculture Office -->
+
+<div class="col-lg-6 mb-4 center-item">
+
+<div class="card scheme-card h-100">
+
+<div class="card-body">
+
+<h3>🏛 Agriculture Office</h3>
+
+<p>
+
+Government Agriculture Department Office.
+
+</p>
+
+<hr>
+
+<ul>
+
+<li>Farmer Registration</li>
+
+<li>Government Schemes</li>
+
+<li>Subsidy Support</li>
+
+<li>Expert Consultation</li>
+
+</ul>
+
+<a
+href="#"
+class="btn btn-success map-btn"
+data-type="agriculture office">
+
+Open in Google Maps
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- KVK -->
+
+<div class="col-lg-6 mb-4 center-item">
+
+<div class="card scheme-card h-100">
+
+<div class="card-body">
+
+<h3>🌱 Krishi Vigyan Kendra (KVK)</h3>
+
+<p>
+
+Agricultural training and technology center.
+
+</p>
+
+<hr>
+
+<ul>
+
+<li>Farmer Training</li>
+
+<li>Crop Advisory</li>
+
+<li>Seed Distribution</li>
+
+<li>Expert Guidance</li>
+
+</ul>
+
+<a
+href="#"
+class="btn btn-success map-btn"
+data-type="agriculture office">
+
+Open in Google Maps
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Soil Testing -->
+
+<div class="col-lg-6 mb-4 center-item">
+
+<div class="card scheme-card h-100">
+
+<div class="card-body">
+
+<h3>🧪 Soil Testing Center</h3>
+
+<p>
+
+Test your soil before cultivation.
+
+</p>
+
+<hr>
+
+<ul>
+
+<li>Soil Health Report</li>
+
+<li>pH Testing</li>
+
+<li>Fertilizer Advice</li>
+
+<li>Nutrient Analysis</li>
+
+</ul>
+
+<a
+href="#"
+class="btn btn-success map-btn"
+data-type="agriculture oddice">
+
+Open in Google Maps
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Seed Center -->
+
+<div class="col-lg-6 mb-4 center-item">
+
+<div class="card scheme-card h-100">
+
+<div class="card-body">
+
+<h3>🌾 Seed Distribution Center</h3>
+
+<p>
+
+Certified quality seeds.
+
+</p>
+
+<hr>
+
+<ul>
+
+<li>Hybrid Seeds</li>
+
+<li>Government Seeds</li>
+
+<li>Seasonal Seeds</li>
+
+<li>Seed Information</li>
+
+</ul>
+
+<a
+
+href="#"
+class="btn btn-success map-btn"
+data-type="agriculture office">
+
+Open in Google Maps
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll(".map-btn").forEach(btn => {
+
+    btn.addEventListener("click", function(e){
+
+        e.preventDefault();
+
+        let place = this.dataset.type;
+
+        if(navigator.geolocation){
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position){
+
+                    let lat = position.coords.latitude;
+                    let lon = position.coords.longitude;
+
+                    let url =
+                    `https://www.google.com/maps/search/${encodeURIComponent(place)}/@${lat},${lon},14z`;
+
+                    window.open(url,"_blank");
+
+                },
+
+                function(){
+
+                    let district = prompt("Enter your District or City");
+
+                    if(district){
+
+                        let url =
+                        `https://www.google.com/maps/search/${encodeURIComponent(place+" "+district)}`;
+
+                        window.open(url,"_blank");
+                    }
+
+                }
+
+            );
+
+        }
+
+        else{
+
+            let district = prompt("Enter your District or City");
+
+            if(district){
+
+                let url =
+                `https://www.google.com/maps/search/${encodeURIComponent(place+" "+district)}`;
+
+                window.open(url,"_blank");
+
+            }
+
+        }
+
+    });
+
+});
+</script>
+
+</body>
+
+</html>

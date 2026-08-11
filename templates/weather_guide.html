@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Dashboard Guide</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        #weatherGuidePage{
+
+            background:#f5f7fa;
+            min-height:100vh;
+            padding-bottom:40px;
+
+        }
+
+        #weatherGuidePage .hero{
+
+            background:linear-gradient(135deg,#0288D1,#26C6DA);
+            color:white;
+            padding:45px;
+            border-radius:20px;
+            margin-top:30px;
+
+        }
+
+        #weatherGuidePage .step-card{
+
+            border:none;
+            border-left:6px solid #03A9F4;
+            border-radius:15px;
+            transition:.3s;
+
+        }
+
+        #weatherGuidePage .step-card:hover{
+
+            transform:translateY(-5px);
+            box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+        }
+
+        #weatherGuidePage .step-number{
+
+            width:55px;
+            height:55px;
+
+            background:#03A9F4;
+            color:white;
+
+            border-radius:50%;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            font-size:22px;
+            font-weight:bold;
+
+            flex-shrink:0;
+
+        }
+
+        #weatherGuidePage .tip-box{
+
+            background:#E1F5FE;
+            border-left:6px solid #0288D1;
+
+        }
+
+        #weatherGuidePage h2{
+
+            color:#0288D1;
+            font-weight:bold;
+
+        }
+
+        #weatherGuidePage h3{
+
+            font-weight:bold;
+
+        }
+
+        #weatherGuidePage .card{
+
+            border-radius:15px;
+
+        }
+
+        #weatherGuidePage ul li{
+
+            margin-bottom:10px;
+            font-size:16px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div id="weatherGuidePage">
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-dark bg-info shadow">
+
+    <div class="container">
+
+        
+
+        <h3 class="text-white">
+
+            🌦 Weather Dashboard Guide
+
+        </h3>
+
+        <span></span>
+
+    </div>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<div class="container">
+
+    <div class="hero text-center">
+
+        <h1>
+
+            🌦 AI Weather Dashboard
+
+        </h1>
+
+        <p class="lead mt-3">
+
+            Monitor real-time weather conditions to make better farming decisions.
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ================= STEPS ================= -->
+
+<div class="container mt-5">
+
+<h2 class="text-center mb-4">
+
+📋 Step-by-Step Guide
+
+</h2>
+
+<!-- STEP 1 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">1</div>
+
+<div class="ms-4">
+
+<h4>Open Weather Dashboard</h4>
+
+<p>Click the <strong>Weather Dashboard</strong> card from the dashboard.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 2 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">2</div>
+
+<div class="ms-4">
+
+<h4>Select Your Location</h4>
+
+<p>Allow location access or choose your State and District manually.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 3 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">3</div>
+
+<div class="ms-4">
+
+<h4>View Current Temperature</h4>
+
+<p>Check the current temperature in your farming area.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 4 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">4</div>
+
+<div class="ms-4">
+
+<h4>Check Humidity</h4>
+
+<p>Review humidity levels to understand crop moisture conditions.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 5 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">5</div>
+
+<div class="ms-4">
+
+<h4>View Rainfall Forecast</h4>
+
+<p>Monitor rainfall predictions before irrigation or sowing.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 6 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">6</div>
+
+<div class="ms-4">
+
+<h4>Check Wind Speed</h4>
+
+<p>Observe wind speed before spraying fertilizers or pesticides.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 7 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">7</div>
+
+<div class="ms-4">
+
+<h4>Read AI Farming Advice</h4>
+
+<p>The system generates weather-based farming recommendations.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 8 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">8</div>
+
+<div class="ms-4">
+
+<h4>Plan Irrigation</h4>
+
+<p>Use rainfall and humidity data to decide irrigation timing.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 9 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">9</div>
+
+<div class="ms-4">
+
+<h4>Weather Alerts</h4>
+
+<p>Read important weather alerts like storms or heavy rainfall.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 10 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">10</div>
+
+<div class="ms-4">
+
+<h4>Return to Dashboard</h4>
+
+<p>Go back to the dashboard and continue using other AI tools.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- WEATHER PARAMETERS -->
+
+<div class="container mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-info text-white">
+
+<h3>🌡 Weather Parameters</h3>
+
+</div>
+
+<div class="card-body">
+
+<ul>
+
+<li><strong>Temperature:</strong> Current air temperature.</li>
+
+<li><strong>Humidity:</strong> Moisture level in the air.</li>
+
+<li><strong>Rainfall:</strong> Expected precipitation.</li>
+
+<li><strong>Wind Speed:</strong> Speed of moving air.</li>
+
+<li><strong>Weather Condition:</strong> Sunny, Cloudy, Rainy, etc.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- BEST PRACTICES -->
+
+<div class="container mt-5">
+
+<div class="card tip-box shadow">
+
+<div class="card-body">
+
+<h3>💡 Best Practices</h3>
+
+<ul>
+
+<li>Check weather every morning.</li>
+
+<li>Plan irrigation according to rainfall.</li>
+
+<li>Avoid pesticide spraying during strong winds.</li>
+
+<li>Delay harvesting during heavy rain forecasts.</li>
+
+<li>Follow AI farming recommendations daily.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- COMMON MISTAKES -->
+
+<div class="container mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-danger text-white">
+
+<h3>⚠ Common Mistakes</h3>
+
+</div>
+
+<div class="card-body">
+
+<ul>
+
+<li>Ignoring rainfall forecasts.</li>
+
+<li>Spraying pesticides during rain.</li>
+
+<li>Not checking humidity before irrigation.</li>
+
+<li>Ignoring weather alerts.</li>
+
+<li>Using outdated weather information.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- BUTTON -->
+
+<div class="container text-center my-5">
+
+<a href="/user_guide"
+class="btn btn-outline-info btn-lg px-5">
+
+📖 Back to User Guide
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
+

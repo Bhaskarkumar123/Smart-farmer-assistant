@@ -1,0 +1,2465 @@
+body{
+font-family:Arial, Helvetica, sans-serif;
+background:#f8fff8;
+}
+
+.hero{
+padding:90px 0;
+}
+
+.hero h1{
+font-size:60px;
+font-weight:bold;
+color:#198754;
+}
+
+.hero p{
+font-size:22px;
+margin:30px 0;
+color:#2d1e1e;
+}
+
+.hero-image{
+width:100%;
+max-width:500px;
+animation:float 3s infinite ease-in-out;
+}
+
+.btn{
+margin-right:15px;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-15px);
+}
+100%{
+transform:translateY(0);
+}
+}
+
+.feature-card{
+border:none;
+border-radius:20px;
+transition:.4s;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.feature-card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 35px rgba(0,0,0,.2);
+}
+
+.feature-card h1{
+font-size:60px;
+}
+
+.feature-card h4{
+margin-top:15px;
+font-weight:bold;
+color:#198754;
+}
+
+/*------- login Background -------*/
+.login-bg{
+background-image:url('/static/images/login-bg.jpg');
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+min-height:100vh;
+}
+
+.login-card{
+background:rgba(255, 255, 255, 0.20);
+backdrop-filter:blur(4px);
+-webkit-backdrop-filter:blur(4px);
+border:1px solid rgba(255, 255, 255, 0.3);
+}
+
+/*------- login Background -------*/
+
+/*------- register Background -------*/
+.register-bg{
+background-image:url('/static/images/login-bg.jpg');
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+min-height:100vh;
+}
+
+.register-card{
+background:rgba(255, 255, 255, 0.20);
+backdrop-filter:blur(4px);
+-webkit-backdrop-filter:blur(4px);
+border:1px solid rgba(255, 255, 255, 0.3);
+}
+
+/*------- register Background -------*/
+
+
+
+/*====================================================
+          WEATHER DASHBOARD V6
+=====================================================*/
+
+/* Background */
+
+.weather-page{
+    background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url("../images/login-bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    min-height:100vh;
+}
+
+/* Navbar */
+
+.weather-navbar{
+    background:rgba(20,110,55,.85);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    box-shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+/* Main Card */
+
+.weather-card{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:30px;
+    padding:40px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+    color:white;
+}
+
+/* Weather Icon */
+
+.weather-icon{
+    width:120px;
+    height:120px;
+}
+
+/* City */
+
+.weather-location{
+    font-size:34px;
+    font-weight:700;
+}
+
+/* Description */
+
+.weather-desc{
+    font-size:22px;
+    opacity:.9;
+}
+
+/* Temperature */
+
+.weather-temp{
+    font-size:90px;
+    font-weight:800;
+    line-height:1;
+    color:#fff;
+    text-shadow:2px 2px 12px rgba(0,0,0,.4);
+}
+
+/* Date */
+
+#currentDate,#currentTime{
+    font-size:18px;
+    font-weight:500;
+}
+
+/* Input */
+
+.weather-card input{
+    height:55px;
+    border-radius:15px;
+    border:none;
+}
+
+/* Buttons */
+
+.weather-card .btn{
+    height:55px;
+    border-radius:15px;
+    font-weight:600;
+}
+
+/* Widgets */
+
+.widget{
+    background:rgba(255,255,255,.14);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    transition:.3s;
+    border:1px solid rgba(255,255,255,.2);
+}
+
+.widget:hover{
+    transform:translateY(-8px);
+    background:rgba(255,255,255,.22);
+}
+
+/* Widget Text */
+
+.widget h6{
+
+    margin-top:10px;
+
+    color:#f8f9fa;
+
+}
+
+.widget h4{
+
+    font-weight:bold;
+
+}
+
+/* Forecast */
+
+.forecast-card{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:20px;
+    color:white;
+    transition:.3s;
+}
+
+.forecast-card:hover{
+    transform:scale(1.05);
+}
+
+/* Hourly */
+
+.hour-scroll{
+    display:flex;
+    overflow-x:auto;
+    gap:20px;
+    padding-bottom:10px;
+}
+
+.hour-scroll::-webkit-scrollbar{
+    height:8px;
+}
+
+.hour-scroll::-webkit-scrollbar-thumb{
+    background:white;
+    border-radius:20px;
+}
+
+/* Hour Card */
+
+.hour-card{
+    min-width:140px;
+    background:rgba(255,255,255,.14);
+    backdrop-filter:blur(8px);
+    border-radius:20px;
+    text-align:center;
+    padding:20px;
+    color:white;
+    transition:.3s;
+}
+
+.hour-card:hover{
+    transform:translateY(-6px);
+}
+
+/* Section */
+
+.section-title{
+    color:white;
+    text-align:center;
+    margin-bottom:25px;
+    font-weight:bold;
+}
+
+/* Chart */
+
+#tempChart{
+    background:rgba(255,255,255,.12);
+    border-radius:20px;
+    padding:20px;
+}
+
+
+/* Divider */
+
+hr{
+    border-color:rgba(255,255,255,.25);
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+.weather-temp{
+font-size:70px;
+}
+
+.weather-location{
+font-size:28px;
+}
+
+}
+
+
+@media(max-width:768px){
+.weather-card{
+padding:20px;
+}
+
+.weather-temp{
+font-size:60px;
+}
+
+.weather-location{
+font-size:24px;
+}
+
+.widget{
+margin-bottom:15px;
+}
+
+.weather-card .btn{
+margin-top:10px;
+}
+}
+
+/* ===================================================
+   DISEASE DETECTION PAGE
+=================================================== */
+
+.disease-page{
+    background-image:url('/static/images/login-bg.jpg');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    min-height:100vh;
+    background-attachment:fixed;
+}
+
+/* Dark Overlay */
+
+.disease-page::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.35);
+    z-index:-1;
+}
+
+/* ================= Navbar ================= */
+
+.disease-navbar{
+    background:rgba(25,135,84,0.90);
+    backdrop-filter:blur(12px);
+    box-shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+/* ================= Main Glass Card ================= */
+
+.disease-card{
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+    border:1px solid rgba(255,255,255,.30);
+    border-radius:25px;
+    padding:35px;
+    color:white;
+    box-shadow:0 15px 40px rgba(0,0,0,.30);
+    animation:fadeUp .8s ease;
+}
+
+/* ================= Upload ================= */
+
+input[type=file]{
+    background:rgba(255,255,255,.25);
+    color:white;
+    border:2px dashed rgba(255,255,255,.45);
+    padding:14px;
+    border-radius:15px;
+}
+
+input[type=file]::file-selector-button{
+    background:#198754;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* ================= Buttons ================= */
+
+.btn-success{
+    border-radius:15px;
+    font-weight:600;
+    transition:.35s;
+}
+
+.btn-success:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(25,135,84,.4);
+}
+
+/* ================= Preview ================= */
+
+.preview-image{
+    width:260px;
+    height:260px;
+    object-fit:cover;
+    border-radius:20px;
+    border:4px solid rgba(255,255,255,.4);
+    box-shadow:0 10px 25px rgba(0,0,0,.30);
+    transition:.4s;
+}
+
+.preview-image:hover{
+    transform:scale(1.05);
+}
+
+/* ================= Result Cards ================= */
+
+.result-widget{
+    background:rgba(255,255,255,.15);
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    color:white;
+    border:1px solid rgba(255,255,255,.20);
+    transition:.35s;
+}
+
+.result-widget:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,.30);
+}
+
+/* ================= Info Cards ================= */
+
+.info-card{
+    background:rgba(255,255,255,.12);
+    border-radius:18px;
+    padding:20px;
+    text-align:center;
+    color:white;
+    transition:.35s;
+    border:1px solid rgba(255,255,255,.20);
+}
+
+.info-card:hover{
+    background:rgba(255,255,255,.20);
+    transform:translateY(-8px);
+}
+
+/* ================= Typography ================= */
+
+.disease-card h2{
+    font-weight:700;
+    font-size:34px;
+}
+
+.disease-card p{
+    font-size:16px;
+}
+
+.result-widget h3{
+    font-size:32px;
+    font-weight:bold;
+    color:#ffe082;
+}
+
+.result-widget h4{
+    margin-bottom:15px;
+}
+
+/* ================= Animation ================= */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:768px){
+.disease-card{
+padding:20px;
+
+}
+
+.preview-image{
+width:180px;
+height:180px;
+
+}
+
+.result-widget h3{
+font-size:24px;
+
+}
+
+}
+.upload-box{
+
+border:3px dashed #4CAF50;
+border-radius:20px;
+padding:40px;
+text-align:center;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(10px);
+transition:.3s;
+cursor:pointer;
+
+}
+
+.upload-box:hover{
+background:rgba(255,255,255,.25);
+transform:scale(1.02);
+
+}
+
+.preview-image{
+width:250px;
+height:250px;
+object-fit:cover;
+border-radius:20px;
+border:4px solid white;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+
+}
+.feature-card{
+cursor:pointer;
+transition:.3s;
+
+}
+
+.feature-card:hover{
+transform:translateY(-8px);
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+/* =================================================
+   V3 PREMIUM AI DISEASE RESULT DASHBOARD
+   ================================================= */
+
+.v3-result-section{
+    position:relative;
+    z-index:2;
+}
+
+.v3-hero-card{
+    background:rgba(255,255,255,0.14);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:28px;
+    padding:32px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.25);
+}
+
+.v3-leaf-image{
+    width:260px;
+    height:260px;
+    object-fit:cover;
+    border-radius:28px;
+    border:4px solid rgba(255,255,255,0.7);
+    box-shadow:0 16px 40px rgba(0,0,0,0.25);
+}
+
+.v3-disease-title{
+    font-size:2.2rem;
+    font-weight:800;
+    color:#ffffff;
+    line-height:1.2;
+}
+
+.v3-disease-desc{
+    color:rgba(255,255,255,0.85);
+    font-size:1.05rem;
+    line-height:1.7;
+}
+
+.v3-chip{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.18);
+    color:#ffffff;
+    padding:10px 16px;
+    border-radius:999px;
+    font-size:0.92rem;
+    font-weight:600;
+}
+
+.v3-confidence-wrapper{
+    display:flex;
+    justify-content:center;
+}
+
+.v3-confidence-circle{
+    --size:170px;
+    width:var(--size);
+    height:var(--size);
+    border-radius:50%;
+    background:conic-gradient(
+        #22c55e calc(var(--percent) * 1%),
+        rgba(255,255,255,0.15) 0
+    );
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 10px 30px rgba(34,197,94,0.25);
+}
+
+.v3-confidence-inner{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    background:rgba(10,20,10,0.92);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#ffffff;
+    border:1px solid rgba(255,255,255,0.12);
+}
+
+.v3-confidence-number{
+    font-size:2rem;
+    font-weight:800;
+    line-height:1;
+}
+
+.v3-mini-card,
+.v3-action-card,
+.v3-chart-card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,0.16);
+    border-radius:24px;
+    padding:24px;
+    height:100%;
+    box-shadow:0 12px 32px rgba(0,0,0,0.18);
+    color:#ffffff;
+}
+
+.v3-mini-icon{
+    width:56px;
+    height:56px;
+    border-radius:18px;
+    background:rgba(34,197,94,0.18);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.5rem;
+    margin-bottom:14px;
+}
+
+.v3-progress{
+    height:12px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.14);
+}
+
+.v3-progress-lg{
+    height:14px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.14);
+}
+
+.v3-action-icon{
+    width:64px;
+    height:64px;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.8rem;
+    color:#ffffff;
+}
+
+.v3-action-icon.treatment{
+    background:linear-gradient(135deg,#ef4444,#f97316);
+}
+
+.v3-action-icon.prevention{
+    background:linear-gradient(135deg,#16a34a,#22c55e);
+}
+
+.v3-timeline{
+    position:relative;
+    padding-left:28px;
+}
+
+.v3-timeline::before{
+    content:"";
+    position:absolute;
+    left:8px;
+    top:0;
+    bottom:0;
+    width:2px;
+    background:rgba(255,255,255,0.18);
+}
+
+.v3-step{
+    position:relative;
+    margin-bottom:20px;
+}
+
+.v3-step-dot{
+    position:absolute;
+    left:-24px;
+    top:6px;
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:#22c55e;
+    box-shadow:0 0 0 6px rgba(34,197,94,0.18);
+}
+
+.v3-prevention-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.v3-prevention-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:14px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.12);
+    color:#ffffff;
+}
+
+.v3-chart-list{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.v3-chart-item{
+    padding:18px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.12);
+}
+
+@media (max-width:991px){
+    .v3-hero-card{
+        padding:24px;
+        text-align:center;
+    }
+
+    .v3-leaf-image{
+        width:220px;
+        height:220px;
+        margin-bottom:20px;
+    }
+
+    .v3-disease-title{
+        font-size:1.8rem;
+    }
+
+    .v3-confidence-circle{
+        --size:150px;
+        margin-top:24px;
+    }
+
+    .v3-prevention-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media (max-width:576px){
+    .v3-hero-card,
+    .v3-mini-card,
+    .v3-action-card,
+    .v3-chart-card{
+        padding:18px;
+        border-radius:20px;
+    }
+
+    .v3-leaf-image{
+        width:190px;
+        height:190px;
+    }
+
+    .v3-disease-title{
+        font-size:1.5rem;
+    }
+
+    .v3-confidence-circle{
+        --size:135px;
+    }
+
+    .v3-confidence-inner{
+        width:105px;
+        height:105px;
+    }
+
+    .v3-confidence-number{
+        font-size:1.6rem;
+    }
+}
+
+@media print{
+
+nav{
+
+display:none;
+
+}
+
+button{
+
+display:none;
+
+}
+
+body{
+
+background:white;
+
+}
+
+}
+
+.history-page{
+
+background:#f3f7f4;
+
+min-height:100vh;
+
+}
+
+.history-card{
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+
+.history-card table{
+border-radius:15px;
+overflow:hidden;
+}
+
+.history-card img{
+border:3px solid #28a745;
+}
+
+#searchBox{
+border-radius:50px;
+padding:12px 20px;
+}
+
+/* Mobile responsiv disease dasboaed */
+@media(max-width:768px){
+.dashboard-card{
+margin-bottom:20px;
+}
+
+.preview-image{
+width:180px;
+
+}
+
+.v3-hero-card{
+padding:20px;
+
+}
+
+}
+/* Top Market */
+#topMarketsCards .card{
+    border-radius:15px;
+    transition:.3s;
+}
+
+#topMarketsCards .card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+#topMarketsCards h5{
+    font-weight:600;
+}
+
+.badge{
+    font-size:13px;
+}
+
+#compareResult{
+    border-radius:15px;
+}
+
+#differenceList{
+    font-size:18px;
+    line-height:2;
+}
+
+#compareBtn{
+    border-radius:30px;
+    font-weight:bold;
+}
+
+
+/* =========================================
+NAVBAR
+========================================= */
+
+.navbar{
+
+    background: linear-gradient(135deg,#2fa336,#3da943,#43a047);
+
+    padding:15px 0;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.18);
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+}
+
+/* Title */
+
+.navbar h3{
+
+    color:#fff;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    margin:0;
+
+    letter-spacing:.5px;
+
+}
+
+/* Welcome Text */
+
+.navbar span{
+
+    color:#fff;
+
+    font-size:16px;
+
+    font-weight:600;
+
+}
+
+/* Back Button */
+
+.navbar .btn-light{
+
+    background:#fff;
+
+    color:#3ca541;
+
+    border:none;
+
+    border-radius:30px;
+
+    padding:8px 20px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.navbar .btn-light:hover{
+
+    background:#e8f5e9;
+
+    color:#32aa3a;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.navbar .container{
+
+display:flex;
+
+flex-direction:column;
+
+gap:12px;
+
+text-align:center;
+
+}
+
+.navbar h3{
+
+font-size:22px;
+
+}
+
+.navbar span{
+
+font-size:14px;
+
+}
+
+}
+
+
+/* ==========================================
+GLOBAL
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Segoe UI',sans-serif;
+
+    background:#f4f8f2;
+
+    color:#333;
+
+}
+
+/* ==========================================
+NAVBAR
+========================================== */
+
+.navbar{
+
+    background:linear-gradient(135deg,#1b5e20,#2e7d32,#43a047);
+
+    padding:15px 0;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+
+}
+
+.navbar h3{
+
+    font-size:28px;
+
+    font-weight:700;
+
+}
+
+.navbar .btn{
+
+    border-radius:30px;
+
+    font-weight:600;
+
+    padding:8px 20px;
+
+}
+
+.navbar .btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/* ==========================================
+PAGE TITLE
+========================================== */
+
+.text-center h1{
+
+    color:#2e7d32;
+
+    font-size:42px;
+
+    font-weight:700;
+
+}
+
+.text-center p{
+
+    color:#666;
+
+    font-size:18px;
+
+}
+
+/* ==========================================
+SEARCH
+========================================== */
+
+#monthSearch{
+
+    border-radius:40px;
+
+    padding:15px 25px;
+
+    border:none;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    font-size:16px;
+
+}
+
+#monthSearch:focus{
+
+    outline:none;
+
+    box-shadow:0 0 0 4px rgba(46,125,50,.2);
+
+}
+
+/* ==========================================
+SUMMARY CARDS
+========================================== */
+
+.summary-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    padding:30px 20px;
+
+    margin-bottom:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.summary-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+
+}
+
+.summary-card h2{
+
+    color:#2e7d32;
+
+    font-size:40px;
+
+    font-weight:bold;
+
+}
+
+.summary-card p{
+
+    color:#666;
+
+    margin-top:10px;
+
+}
+
+/* ==========================================
+MONTH CARD
+========================================== */
+
+.calendar-card{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+    height:100%;
+
+}
+
+.calendar-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 35px rgba(0,0,0,.15);
+
+}
+
+.calendar-card h3{
+
+    color:#2e7d32;
+
+    font-weight:700;
+
+}
+
+.calendar-card hr{
+
+    border-top:2px solid #d8ead7;
+
+}
+
+.calendar-card strong{
+
+    color:#31a239;
+
+}
+
+.calendar-card p{
+
+    margin-bottom:8px;
+
+}
+
+/* ==========================================
+BUTTON
+========================================== */
+
+.calendar-card .btn{
+
+    border-radius:30px;
+
+    width:100%;
+
+    padding:12px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.calendar-card .btn:hover{
+
+    transform:scale(1.02);
+
+}
+
+/* ==========================================
+MODAL
+========================================== */
+
+.modal-content{
+
+    border:none;
+
+    border-radius:20px;
+
+}
+
+.modal-header{
+
+    background:#2e7d32;
+
+    color:#fff;
+
+}
+
+.modal-header .btn-close{
+
+    filter:invert(1);
+
+}
+
+.modal-body{
+
+    padding:30px;
+
+    line-height:1.8;
+
+}
+
+/* =========================================
+   Weather Badge Card
+========================================= */
+
+.weather-card{
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:18px 25px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    border:1px solid #e9ecef;
+
+    transition:.35s;
+
+}
+
+.weather-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+}
+
+.weather-card h2{
+
+    font-size:45px;
+
+    margin:0;
+
+}
+
+.weather-card h4{
+
+    color:#2e7d32;
+
+    font-weight:700;
+
+    margin-bottom:8px;
+
+}
+
+.weather-card p{
+
+    color:#6c757d;
+
+    margin-top:10px;
+
+    margin-bottom:0;
+
+    font-size:15px;
+
+}
+
+#weatherBadge{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    background:linear-gradient(135deg,#28a745,#66bb6a);
+
+    color:#fff;
+
+    box-shadow:0 5px 15px rgba(40,167,69,.3);
+
+}
+
+/* ==========================================
+   Dynamic Weather Badge
+========================================== */
+
+.weather-sunny{
+
+    background:#ff9800 !important;
+
+    color:#fff;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    box-shadow:0 5px 15px rgba(255,152,0,.35);
+
+}
+
+.weather-rainy{
+
+    background:#2196f3 !important;
+
+    color:#fff;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    box-shadow:0 5px 15px rgba(33,150,243,.35);
+
+}
+
+.weather-cloudy{
+
+    background:#607d8b !important;
+
+    color:#fff;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    box-shadow:0 5px 15px rgba(96,125,139,.35);
+
+}
+
+.weather-pleasant{
+
+    background:#3baa41 !important;
+
+    color:#fff;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    box-shadow:0 5px 15px rgba(46,125,50,.35);
+
+}
+
+/* ==========================================
+   Farming Tips Carousel
+========================================== */
+
+.tips-carousel-card{
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.tips-carousel-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 12px 28px rgba(0,0,0,.12);
+
+}
+
+.tip-box{
+
+    background:#f8fff6;
+
+    border-left:6px solid #42b348;
+
+    border-radius:10px;
+
+    padding:20px;
+
+    margin-top:15px;
+
+}
+
+.tip-box h5{
+
+    color:#3aa93f;
+
+    font-weight:700;
+
+}
+
+.tip-box p{
+
+    margin:0;
+
+    font-size:16px;
+
+    color:#555;
+
+    transition:.4s;
+
+}
+
+/* ==========================================
+   Today's Inspiration
+========================================== */
+
+.quote-card{
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    border-left:6px solid #2e7d32;
+
+    transition:.3s;
+
+}
+
+.quote-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 12px 28px rgba(0,0,0,.12);
+
+}
+
+.quote-card h4{
+
+    color:#2e7d32;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+}
+
+.quote-card blockquote{
+
+    font-size:18px;
+
+    font-style:italic;
+
+    color:#555;
+
+    margin:0;
+
+    line-height:1.8;
+
+}
+
+/* ==========================================
+   Farming Progress Tracker
+========================================== */
+
+.progress-card{
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.progress-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 12px 30px rgba(0,0,0,.12);
+
+}
+
+.progress-card h4{
+
+    color:#2e7d32;
+
+    font-weight:700;
+
+}
+
+.progress{
+
+    height:18px;
+
+    border-radius:20px;
+
+    background:#ececec;
+
+}
+
+.progress-bar{
+
+    border-radius:20px;
+
+    font-weight:600;
+
+    transition:1s;
+
+}
+
+/* ==========================================
+   Market Trend Card
+========================================== */
+
+.market-card{
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+}
+
+.market-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+}
+
+.market-card h4{
+
+    color:#2e7d32;
+
+    font-weight:700;
+
+}
+
+.market-item h5{
+
+    margin:0;
+
+    font-weight:600;
+
+}
+
+.price-up{
+
+    color:#28a745;
+
+    font-weight:bold;
+
+    font-size:18px;
+
+}
+
+.price-down{
+
+    color:#dc3545;
+
+    font-weight:bold;
+
+    font-size:18px;
+
+}
+
+.calendar-main{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.calendar-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.calendar-header h3{
+
+    color:#2e7d32;
+
+    font-weight:700;
+
+}
+
+#calendarBody td{
+
+    height:80px;
+
+    vertical-align:top;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+#calendarBody td:hover{
+
+    background:#e8f5e9;
+
+}
+
+.today{
+
+    background:#2e7d32;
+
+    color:white;
+
+    font-weight:bold;
+
+    border-radius:10px;
+
+}
+
+.event{
+
+    background:#fff3cd;
+
+    color:#000;
+
+    font-weight:600;
+
+}
+
+/* ==========================================
+RESPONSIVE
+========================================== */
+
+@media(max-width:992px){
+
+.text-center h1{
+
+font-size:34px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.navbar .container{
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+text-align:center;
+
+}
+
+.text-center h1{
+
+font-size:28px;
+
+}
+
+.summary-card{
+
+padding:20px;
+
+}
+
+.calendar-card{
+
+padding:20px;
+
+}
+
+}
+
+
+
+
+
+/* ==========================================
+   AI Crop Recommendation Page
+========================================== */
+
+body{
+    background:linear-gradient(135deg,#f5fff5,#eef9f1);
+    scroll-behavior:smooth;
+}
+
+/* ================= HERO ================= */
+
+.hero-section{
+
+    padding:80px 0;
+
+}
+
+.hero-section h1{
+
+    font-weight:800;
+
+    color:#34ac3c;
+
+}
+
+.hero-section p{
+
+    font-size:18px;
+
+    color:#555;
+
+    line-height:1.8;
+
+}
+
+.hero-section img{
+
+    animation:floatImage 5s ease-in-out infinite;
+
+}
+
+@keyframes floatImage{
+
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+
+}
+
+/* ================= SECTION TITLE ================= */
+
+section h2{
+
+    font-weight:800;
+
+    color:#2e7d32;
+
+    margin-bottom:15px;
+
+}
+
+section p{
+
+    color:#666;
+
+}
+
+/* ================= FEATURE CARDS ================= */
+
+.feature-card{
+
+    background:#fff;
+
+    border-radius:22px;
+
+    padding:30px;
+
+    transition:.4s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    border-top:5px solid #4CAF50;
+
+    height:100%;
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.18);
+
+}
+
+.feature-card h1{
+
+    font-size:55px;
+
+    transition:.4s;
+
+}
+
+.feature-card:hover h1{
+
+    transform:scale(1.15) rotate(8deg);
+
+}
+
+.feature-card h5{
+
+    font-weight:700;
+
+    color:#3ea743;
+
+}
+
+/* ================= PARAMETER CARDS ================= */
+
+.card.shadow{
+
+    transition:.35s;
+
+    border-radius:18px;
+
+}
+
+.card.shadow:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+}
+
+/* ================= CROP BADGES ================= */
+
+.alert-success{
+
+    border-radius:30px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.alert-success:hover{
+
+    transform:scale(1.08);
+
+    background:#2e7d32;
+
+    color:white;
+
+}
+
+/* ================= ACCURACY CARD ================= */
+
+.progress{
+
+    height:25px;
+
+    border-radius:30px;
+
+    background:#ddd;
+
+}
+
+.progress-bar{
+
+    border-radius:30px;
+
+    animation:growBar 2s;
+
+}
+
+@keyframes growBar{
+
+    from{
+
+        width:0;
+
+    }
+
+}
+
+/* ================= FAQ ================= */
+
+.accordion-item{
+
+    border:none;
+
+    margin-bottom:15px;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+
+}
+
+.accordion-button{
+
+    font-weight:700;
+
+}
+
+.accordion-button:not(.collapsed){
+
+    background:#43a548;
+
+    color:white;
+
+}
+
+/* ================= STATS ================= */
+
+.stats-card{
+
+    background:linear-gradient(135deg,#2e7d32,#4CAF50);
+
+    color:white;
+
+    border-radius:22px;
+
+    text-align:center;
+
+    padding:35px;
+
+    transition:.4s;
+
+    box-shadow:0 12px 28px rgba(0,0,0,.15);
+
+}
+
+.stats-card:hover{
+
+    transform:translateY(-10px) scale(1.03);
+
+}
+
+.stats-card h1{
+
+    font-size:50px;
+
+    font-weight:800;
+
+}
+
+.stats-card p{
+
+    color:#fff;
+
+    font-size:18px;
+
+}
+
+/* ================= TIMELINE ================= */
+
+.timeline{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+.timeline-box{
+
+    width:70%;
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:20px;
+
+    text-align:center;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+
+    transition:.35s;
+
+}
+
+.timeline-box:hover{
+
+    transform:scale(1.04);
+
+}
+
+.timeline-arrow{
+
+    font-size:35px;
+
+    color:#4CAF50;
+
+    margin:12px 0;
+
+}
+
+/* ================= CTA ================= */
+
+.shadow-lg{
+
+    border-radius:25px;
+
+}
+
+.shadow-lg:hover{
+
+    transform:translateY(-8px);
+
+    transition:.4s;
+
+}
+
+.btn-success{
+
+    border-radius:40px;
+
+    font-weight:700;
+
+    transition:.3s;
+
+}
+
+.btn-success:hover{
+
+    transform:scale(1.08);
+
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+
+    margin-top:80px;
+
+    background:linear-gradient(135deg,#73d179,#2e7d32);
+
+}
+
+footer h4{
+
+    font-weight:700;
+
+}
+
+/* ================= SCROLL ANIMATION ================= */
+
+.reveal{
+
+    opacity:0;
+
+    transform:translateY(60px);
+
+    transition:all .8s ease;
+
+}
+
+.reveal.active{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .timeline-box{
+
+        width:95%;
+
+    }
+
+    .hero-section{
+
+        text-align:center;
+
+    }
+
+}
+
+
+/* =======================================================
+   AI Recommendation Page
+======================================================= */
+
+body{
+    background:linear-gradient(135deg,#eef8ee,#f7fff7);
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+
+    background:linear-gradient(90deg,#1b5e20,#2e7d32);
+
+}
+
+.navbar h3{
+
+    font-weight:700;
+
+}
+
+/* ================= HERO ================= */
+
+.hero-section{
+
+    padding:70px 0;
+
+}
+
+.hero-section h1{
+
+    font-weight:800;
+
+    color:#31b33a;
+
+}
+
+.hero-section p{
+
+    color:#555;
+
+    font-size:18px;
+
+    line-height:1.8;
+
+}
+
+.hero-section img{
+
+    animation:floatImage 5s infinite ease-in-out;
+
+}
+
+@keyframes floatImage{
+
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+
+}
+
+/* ================= FORM CARD ================= */
+
+.ai-card{
+
+    background:#fff;
+
+    border-radius:25px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+    transition:.4s;
+
+}
+
+.ai-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+/* ================= INPUT ================= */
+
+.form-label{
+
+    font-weight:700;
+
+    color:#2e7d32;
+
+}
+
+.form-control{
+
+    border-radius:15px;
+
+    padding:12px;
+
+    transition:.3s;
+
+}
+
+.form-control:focus{
+
+    border:2px solid #4CAF50;
+
+    box-shadow:0 0 15px rgba(76,175,80,.25);
+
+}
+
+/* ================= BUTTON ================= */
+
+.predict-btn{
+
+    border-radius:40px;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    padding:15px 45px;
+
+    transition:.3s;
+
+}
+
+.predict-btn:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+}
+
+/* ================= GUIDELINES ================= */
+
+.guide-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.guide-card li{
+
+    padding:12px;
+
+}
+
+/* ================= FEATURE BOX ================= */
+
+.feature-box{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    text-align:center;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transition:.4s;
+
+}
+
+.feature-box:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.feature-box h1{
+
+    font-size:55px;
+
+}
+
+.feature-box h5{
+
+    color:#2e7d32;
+
+    font-weight:700;
+
+}
+
+/* ================= LOADING ================= */
+
+.loading{
+
+    display:none;
+
+    text-align:center;
+
+    margin-top:25px;
+
+}
+
+.loading img{
+
+    width:80px;
+
+}
+
+.loading h5{
+
+    color:#2e7d32;
+
+    margin-top:10px;
+
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+
+    background:linear-gradient(135deg,#73d079,#2e7d32);
+
+    color:white;
+
+    padding:30px;
+
+    margin-top:60px;
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+.hero-section{
+
+text-align:center;
+
+}
+
+}
+
+@media print {
+
+    .no-print{
+
+        display:none !important;
+
+    }
+
+    body{
+
+        background:white !important;
+
+    }
+
+    #reportSection{
+
+        display:block;
+
+        padding:20px;
+
+    }
+
+    h1,h2,h3,h4{
+
+        color:black !important;
+
+    }
+
+}

@@ -1,0 +1,17 @@
+{
+    "rice":{
+
+        "fertilizer":"NPK 20:20:20",
+
+        "dose":"50kg/acre"
+
+    },
+
+    "wheat":{
+
+        "fertilizer":"DAP + Urea",
+
+        "dose":"45kg/acre"
+
+    }
+}

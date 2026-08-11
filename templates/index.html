@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Farmer Assistant</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="#">
+        🌱 Smart Farmer </a>
+
+        <button class="navbar-toggler"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#"
+                        data-bs-toggle="modal"
+                        data-bs-target="#homeInfoModal">
+                        <i class="bi bi-house-door-fill"></i>Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#"
+                        data-bs-toggle="modal"
+                        data-bs-target="#featureModal">
+                        <i class="bi bi-grid-fill"></i>Features
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#"
+                        data-bs-toggle="modal"
+                        data-bs-target="#aboutModal">
+                        <i class="bi bi-info-circle-fill"></i>About
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#"
+                        data-bs-toggle="modal"
+                        data-bs-target="#contactModal">
+                        <i class="bi bi-envelop-fill"></i>Contact
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/login">Login</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/register">Register</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+
+                <h1>Smart Farming <br> with Artificial Intelligence</h1>
+                <p>
+                Predict crop diseases, check weather,
+                market prices and improve farming decisions
+                using AI.
+                </p>
+
+                <button class="btn btn-success btn-lg"
+                    onclick="window.location.href='/login'">
+                    Get Started
+                </button>
+
+                <button class="btn btn-outline-success btn-lg"
+                    data-bs-toggle="modal"
+                    data-bs-target="#learnMoreModal">
+                    Learn More
+                </button>
+            </div>
+            <div class="col-lg-6 text-center">
+
+                <img src="{{ url_for('static', filename='images/farmer.png.avif') }}"
+                class="img-fluid hero-image">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+
+<section class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-success">
+            Our Smart Features
+        </h2>
+
+        <p class="text-muted">
+            Everything a farmer needs in one platform.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card feature-card h-100 text-center p-4">
+                <h1>🌿</h1>
+                <h4>Crop Disease Detection</h4>
+                <p>
+                    Upload crop leaf images and detect diseases using AI.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card feature-card h-100 text-center p-4">
+                <h1>🌦</h1>
+                <h4>Live Weather</h4>
+                <p>
+                    Get accurate weather forecasts before farming.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card feature-card h-100 text-center p-4">
+                <h1>💰</h1>
+                <h4>Market Prices</h4>
+                <p>
+                    Check real-time crop market prices near you.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Features Section -->
+
+<!-- Statistics Section -->
+
+<section class="bg-light text-white py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3">
+                <h1>10K+</h1>
+                <p>Farmers Connected</p>
+            </div>
+            <div class="col-md-3">
+                <h1>500+</h1>
+                <p>Diseases Detected</p>
+            </div>
+            <div class="col-md-3">
+                <h1>28</h1>
+                <p>States Supported</p>
+            </div>
+            <div class="col-md-3">
+                <h1>24/7</h1>
+                <p>AI Assistance</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Statistics Section -->
+
+<!-- More Features -->
+
+<section class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-success">More AI Features</h2>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card feature-card p-4 text-center">
+                <h1>🤖</h1>
+                <h4>AI Chatbot</h4>
+                <p>Ask farming questions anytime.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card p-4 text-center">
+               <h1>🌱</h1>
+               <h4>Soil Information</h4>
+               <p>Know suitable crops and fertilizers.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card p-4 text-center">
+              <h1>🏛️</h1>
+              <h4>Government Schemes</h4>
+              <p>Latest agriculture schemes in your state.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- More Features -->
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!------Footer ---->
+<footer class="bg-dark text-white text-center py-4">
+    <h4>🌱 Smart Farmer Assistant</h4>
+    <p>AI Powered Agriculture Platform</p>
+    <p>© 2026 Smart Farmer Assistant | All Rights Reserved</p>
+</footer>
+<!----Footer---->
+
+<!-- Learn More Modal -->
+
+<div class="modal fade"
+     id="learnMoreModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header bg-success text-white">
+
+                <h5 class="modal-title">
+
+                    🌾 Smart Farmer AI
+
+                </h5>
+
+                <button
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal">
+
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <h4>
+
+                    AI Powered Smart Farming
+
+                </h4>
+
+                <p>
+
+                    Smart Farmer AI uses Artificial Intelligence to help farmers make better farming decisions.
+
+                </p>
+
+                <hr>
+
+                <h5>
+
+                    🤖 What AI Can Do?
+
+                </h5>
+
+                <ul>
+
+                    <li>🌾 Recommend suitable crops based on your land.</li>
+
+                    <li>🦠 Detect plant diseases from uploaded images.</li>
+
+                    <li>🌦 Provide weather-based farming advice.</li>
+
+                    <li>💰 Show latest market prices.</li>
+
+                    <li>🌱 Recommend fertilizers and pesticides.</li>
+
+                    <li>🚜 Explain government schemes for farmers.</li>
+
+                </ul>
+
+                <hr>
+
+                <h5>
+
+                    🚀 Why Use Smart Farmer AI?
+
+                </h5>
+
+                <p>
+
+                    AI helps reduce crop loss, increase production, detect diseases early, and improve farmers' income through intelligent recommendations.
+
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-success"
+                    onclick="window.location.href='/login'">
+
+                    Start Using Smart Farmer AI
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- HOME INFORMATION MODAL -->
+<!-- ===================================== -->
+
+<div class="modal fade"
+     id="homeInfoModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content border-0 shadow-lg">
+
+            <div class="modal-header bg-success text-white">
+
+                <h4 class="modal-title">
+
+                    🌾 Welcome to Smart Farmer AI
+
+                </h4>
+
+                <button
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal">
+
+                </button>
+
+            </div>
+
+            <div class="modal-body p-4">
+
+                <h5 class="text-success">
+
+                    🤖 Your Intelligent Farming Assistant
+
+                </h5>
+
+                <p>
+
+                    Smart Farmer AI is an Artificial Intelligence powered platform
+                    specially designed to support farmers with modern technology.
+                    Our goal is to make farming easier, smarter and more productive.
+
+                </p>
+
+                <hr>
+
+                <h5 class="text-success">
+
+                    🌱 What Smart Farmer AI Provides
+
+                </h5>
+
+                <ul>
+
+                    <li>🌾 Smart Crop Recommendation</li>
+
+                    <li>🦠 Plant Disease Detection using AI</li>
+
+                    <li>🌦 Weather Forecast & Farming Advice</li>
+
+                    <li>💰 Market Price Information</li>
+
+                    <li>🌱 Fertilizer Recommendation</li>
+
+                    <li>🚜 Government Scheme Information</li>
+
+                    <li>🤖 AI Chat Assistant in Multiple Languages</li>
+
+                </ul>
+
+                <hr>
+
+                <h5 class="text-success">
+
+                    🎯 Our Mission
+
+                </h5>
+
+                <p>
+
+                    We aim to empower farmers with Artificial Intelligence by
+                    providing accurate crop guidance, early disease detection,
+                    weather insights and modern farming recommendations.
+
+                </p>
+
+                <hr>
+
+                <div class="text-center">
+
+                    <h4 class="text-success">
+
+                        🌍 Smart Farming Begins with Smart Decisions
+
+                    </h4>
+
+                    <p>
+
+                        "Empowering Every Farmer Through Artificial Intelligence"
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- FEATURES MODAL -->
+<!-- ===================================== -->
+
+<div class="modal fade"
+     id="featureModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content border-0 shadow-lg">
+
+            <div class="modal-header bg-success text-white">
+
+                <h4 class="modal-title">
+
+                    🚀 Smart Farmer AI Features
+
+                </h4>
+
+                <button
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body p-4">
+
+                <h5 class="text-success">
+
+                    🌾 Powerful AI Tools for Farmers
+
+                </h5>
+
+                <p>
+
+                    Smart Farmer AI combines Artificial Intelligence with modern farming
+                    practices to help farmers make better and faster decisions.
+
+                </p>
+
+                <hr>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <h6>🌾 Crop Recommendation</h6>
+
+                        <p>
+                            Get suitable crop suggestions based on farming requirements.
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <h6>🦠 Disease Detection</h6>
+
+                        <p>
+                            Upload plant images to detect diseases with AI and receive treatment suggestions.
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <h6>🌦 Weather Forecast</h6>
+
+                        <p>
+                            Stay updated with weather conditions to plan farming activities.
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <h6>💰 Market Prices</h6>
+
+                        <p>
+                            View current crop market prices and make better selling decisions.
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <h6>🌱 Fertilizer Guide</h6>
+
+                        <p>
+                            Receive fertilizer recommendations for healthier crop growth.
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <h6>🚜 Government Schemes</h6>
+
+                        <p>
+                            Learn about government support programs and farming benefits.
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <h6>🤖 AI Chat Assistant</h6>
+
+                        <p>
+                            Ask farming questions anytime and receive instant AI-powered guidance.
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <h6>🌍 Multi-Language Support</h6>
+
+                        <p>
+                            Communicate with the AI assistant in multiple languages for easier access.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="text-center">
+
+                    <h5 class="text-success">
+
+                        💡 Smart Features for Smart Farming
+
+                    </h5>
+
+                    <p>
+
+                        Our AI is designed to improve productivity, reduce crop losses,
+                        and support sustainable farming practices.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- ABOUT MODAL -->
+<!-- ===================================== -->
+
+<div class="modal fade"
+     id="aboutModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content border-0 shadow-lg">
+
+            <div class="modal-header bg-success text-white">
+
+                <h4 class="modal-title">
+
+                    🌾 About Smart Farmer AI
+
+                </h4>
+
+                <button
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body p-4">
+
+                <h5 class="text-success">
+
+                    🤖 Smart Farming Powered by Artificial Intelligence
+
+                </h5>
+
+                <p>
+
+                    Smart Farmer AI is an intelligent agricultural platform developed
+                    to assist farmers with modern AI technology. It provides useful
+                    recommendations, accurate crop guidance, disease detection,
+                    weather insights, and farming support to improve productivity
+                    and reduce crop losses.
+
+                </p>
+
+                <hr>
+
+                <h5 class="text-success">
+
+                    🌱 Our Vision
+
+                </h5>
+
+                <p>
+
+                    To transform traditional farming into smart farming by
+                    integrating Artificial Intelligence, making agriculture more
+                    efficient, sustainable, and accessible for every farmer.
+
+                </p>
+
+                <hr>
+
+                <h5 class="text-success">
+
+                    🎯 Our Mission
+
+                </h5>
+
+                <ul>
+
+                    <li>🌾 Improve crop productivity through AI.</li>
+
+                    <li>🦠 Detect plant diseases at an early stage.</li>
+
+                    <li>🌦 Provide weather-based farming guidance.</li>
+
+                    <li>💰 Help farmers make better market decisions.</li>
+
+                    <li>🚜 Increase awareness of government schemes.</li>
+
+                    <li>🤖 Make AI accessible to every farmer.</li>
+
+                </ul>
+
+                <hr>
+
+                <h5 class="text-success">
+
+                    💻 Technologies Used
+
+                </h5>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <ul>
+
+                            <li>Python</li>
+
+                            <li>Flask</li>
+
+                            <li>TensorFlow / Keras</li>
+
+                            <li>OpenCV</li>
+
+                        </ul>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <ul>
+
+                            <li>HTML5</li>
+
+                            <li>CSS3</li>
+
+                            <li>Bootstrap 5</li>
+
+                            <li>MySQL</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="text-center">
+
+                    <h4 class="text-success">
+
+                        🌍 Together for Smarter Agriculture
+
+                    </h4>
+
+                    <p>
+
+                        Smart Farmer AI aims to bridge the gap between modern
+                        technology and agriculture, empowering farmers to make
+                        informed decisions with confidence.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- CONTACT MODAL -->
+<!-- ===================================== -->
+
+<div class="modal fade"
+     id="contactModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content border-0 shadow-lg">
+
+            <div class="modal-header bg-success text-white">
+
+                <h4 class="modal-title">
+
+                    📞 Contact Smart Farmer AI
+
+                </h4>
+
+                <button
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body p-4">
+
+                <h5 class="text-success">
+
+                    🌾 We'd Love to Hear From You
+
+                </h5>
+
+                <p>
+
+                    If you have any questions, suggestions, or need assistance,
+                    feel free to reach out to the Smart Farmer AI team.
+
+                </p>
+
+                <hr>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <h6 class="text-success">
+
+                            📧 Email
+
+                        </h6>
+
+                        <p>
+
+                            support@smartfarmerai.com
+
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <h6 class="text-success">
+
+                            ☎ Phone
+
+                        </h6>
+
+                        <p>
+
+                            +91 98765 43210
+
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <h6 class="text-success">
+
+                            📍 Address
+
+                        </h6>
+
+                        <p>
+
+                            Smart Farmer AI Innovation Center<br>
+
+                            India
+
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <h6 class="text-success">
+
+                            🕒 Support Hours
+
+                        </h6>
+
+                        <p>
+
+                            Monday – Saturday<br>
+
+                            9:00 AM – 6:00 PM
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <h5 class="text-success">
+
+                    🌐 Follow Us
+
+                </h5>
+
+                <div class="d-flex gap-4 fs-3 justify-content-center">
+
+                    <i class="bi bi-facebook text-primary"></i>
+
+                    <i class="bi bi-instagram text-danger"></i>
+
+                    <i class="bi bi-twitter-x"></i>
+
+                    <i class="bi bi-linkedin text-primary"></i>
+
+                    <i class="bi bi-youtube text-danger"></i>
+
+                </div>
+
+                <hr>
+
+                <div class="text-center">
+
+                    <h5 class="text-success">
+
+                        🤝 Thank You for Visiting Smart Farmer AI
+
+                    </h5>
+
+                    <p>
+
+                        Together, let's make farming smarter, easier, and more sustainable through Artificial Intelligence.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

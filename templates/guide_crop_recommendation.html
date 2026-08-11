@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Crop Recommendation Guide</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        body{
+
+            background:#f5f7fa;
+
+        }
+
+        .hero{
+
+            background:linear-gradient(135deg,#69a7d1,#8eafc5);
+
+            color:white;
+
+            border-radius:20px;
+
+            padding:40px;
+
+            margin-top:30px;
+
+        }
+
+        .step-card{
+
+            border:none;
+
+            border-left:6px solid #258bb7;
+
+            border-radius:15px;
+
+            transition:.3s;
+
+        }
+
+        .step-card:hover{
+
+            transform:translateY(-5px);
+
+            box-shadow:0 10px 25px rgba(0,0,0,.12);
+
+        }
+
+        .step-number{
+
+            width:55px;
+
+            height:55px;
+
+            border-radius:50%;
+
+            background:#2aa4d4;
+
+            color:white;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            font-size:22px;
+
+            font-weight:bold;
+
+        }
+
+        .tip-box{
+
+            background:#e8f5e9;
+
+            border-left:5px solid #2269c5;
+
+            border-radius:12px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-dark bg-warning shadow">
+
+<div class="container">
+
+<h3 class="text-white mb-0">
+
+🧑‍🌾 AI Crop Recommendation Guide
+
+</h3>
+
+<span></span>
+
+</div>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<div class="container">
+
+<div class="hero text-center">
+
+<h1>
+
+🌾 AI Crop Recommendation System
+
+</h1>
+
+<p class="lead mt-3">
+
+This AI module predicts the most suitable crop based on your soil nutrients
+and environmental conditions.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- ================= STEPS ================= -->
+
+<div class="container mt-5">
+
+<h2 class="text-center mb-4">
+
+📋 Step-by-Step Guide
+
+</h2>
+
+<!-- STEP 1 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">
+
+1
+
+</div>
+
+<div class="ms-4">
+
+<h4>
+
+Open AI Crop Recommendation
+
+</h4>
+
+<p>
+
+Click the <strong>AI Crop Recommendation</strong> card from the dashboard.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 2 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">2</div>
+
+<div class="ms-4">
+
+<h4>
+
+Enter Nitrogen (N)
+
+</h4>
+
+<p>
+
+Provide the Nitrogen value of your soil.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 3 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">3</div>
+
+<div class="ms-4">
+
+<h4>
+
+Enter Phosphorus (P)
+
+</h4>
+
+<p>
+
+Provide the Phosphorus level.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 4 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">4</div>
+
+<div class="ms-4">
+
+<h4>
+
+Enter Potassium (K)
+
+</h4>
+
+<p>
+
+Provide the Potassium level.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 5 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">5</div>
+
+<div class="ms-4">
+
+<h4>
+
+Enter Temperature
+
+</h4>
+
+<p>
+
+Enter the current farm temperature in °C.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 6 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">6</div>
+
+<div class="ms-4">
+
+<h4>
+
+Enter Humidity
+
+</h4>
+
+<p>
+
+Enter the current humidity percentage.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 7 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">7</div>
+
+<div class="ms-4">
+
+<h4>
+
+Enter Soil pH
+
+</h4>
+
+<p>
+
+Provide the pH value of your soil.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 8 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">8</div>
+
+<div class="ms-4">
+
+<h4>
+
+Enter Rainfall
+
+</h4>
+
+<p>
+
+Provide the average rainfall in millimeters.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 9 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">9</div>
+
+<div class="ms-4">
+
+<h4>
+
+Click Predict Best Crop
+
+</h4>
+
+<p>
+
+Press the <strong>Predict Best Crop</strong> button.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 10 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">10</div>
+
+<div class="ms-4">
+
+<h4>
+
+View AI Prediction
+
+</h4>
+
+<p>
+
+The AI will display the most suitable crop along with confidence score,
+fertilizer recommendation, irrigation advice and expected profit.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STEP 11 -->
+
+<div class="card step-card shadow mb-4">
+
+<div class="card-body d-flex">
+
+<div class="step-number">11</div>
+
+<div class="ms-4">
+
+<h4>
+
+Download PDF Report
+
+</h4>
+
+<p>
+
+Click the <strong>Download PDF Report</strong> button to save your AI recommendation.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= TIPS ================= -->
+
+<div class="container mt-5">
+
+<div class="card tip-box shadow">
+
+<div class="card-body">
+
+<h3>
+
+💡 Tips for Better Prediction
+
+</h3>
+
+<ul>
+
+<li>Use accurate soil test values.</li>
+
+<li>Update weather information regularly.</li>
+
+<li>Measure soil pH correctly.</li>
+
+<li>Do not leave any required field empty.</li>
+
+<li>Use the latest soil report whenever possible.</li>
+
+<li>Download and save your report for future reference.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= COMMON ERRORS ================= -->
+
+<div class="container mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-danger text-white">
+
+<h4>
+
+⚠ Common Mistakes
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<ul>
+
+<li>Entering incorrect NPK values.</li>
+
+<li>Using temperature in Fahrenheit instead of Celsius.</li>
+
+<li>Entering rainfall in the wrong unit.</li>
+
+<li>Skipping required fields.</li>
+
+<li>Ignoring the AI fertilizer recommendation.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= BUTTONS ================= -->
+
+<div class="container text-center my-5">
+
+
+<a href="/user_guide"
+
+class="btn btn-outline-success btn-lg px-5">
+
+📖 Back to User Guide
+
+</a>
+
+</div>
+
+</body>
+
+</html>
+

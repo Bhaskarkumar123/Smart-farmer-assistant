@@ -1,0 +1,25 @@
+{
+    "leaf spot": {
+
+        "symptoms":"Brown circular spots on leaves",
+
+        "cause":"Fungal Infection",
+
+        "treatment":"Spray Mancozeb",
+
+        "prevention":"Avoid excess moisture"
+
+    },
+
+    "blight":{
+
+        "symptoms":"Leaves become yellow",
+
+        "cause":"Bacteria",
+
+        "treatment":"Copper Oxychloride Spray",
+
+        "prevention":"Use disease free seeds"
+
+    }
+}

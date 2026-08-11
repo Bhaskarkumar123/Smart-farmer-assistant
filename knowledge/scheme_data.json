@@ -1,0 +1,14 @@
+{
+  "pm_kisan": {
+    "name": "PM Kisan Samman Nidhi",
+    "benefit": "Eligible farmers receive ₹6,000 every year.",
+    "eligibility": "Small and marginal farmers.",
+    "documents": [
+      "Aadhaar Card",
+      "Bank Passbook",
+      "Land Record"
+    ],
+    "apply": "Apply online through PM-Kisan Portal or CSC Center.",
+    "website": "https://pmkisan.gov.in"
+  }
+}

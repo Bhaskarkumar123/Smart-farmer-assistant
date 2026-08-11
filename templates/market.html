@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Market Prices</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet"href="{{ url_for('static',filename='css/style.css') }}">
+
+</head>
+
+<body class="bg-light">
+
+<!----NavBar---->
+<nav class="navbar navbar-dark bg-success">
+    <div class="container">
+        <a href="/dashboard" class="btn btn-light">⬅ Back</a>
+        <h3 class="text-white">🌾 Live Market Prices</h3>
+        <span class="text-white">{{ fullname }}</span>
+    </div>
+</nav>
+
+<!------- Filter-->
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-success text-white">
+             <h4>🌾 Live Market Prices</h4>
+        </div>
+        <div class="card-body">
+
+         <!-- Filters -->
+
+                <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">State</label>
+                            <select id="state" class="form-select">
+                                {% for state in states %}
+                                <option value="{{ state[0] }}">{{ state[0] }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">District</label>
+
+                            <select id="district" class="form-select">
+                            <option>Select Distric</option>
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Crop</label>
+                            <select id="crop" class="form-select">
+                            <option>Select Crop</option>
+                            </select>
+
+                        </div>
+                </div>
+
+            <div class="text-center mt-4">
+            <button id="searchBtn" class="btn btn-success px-5">🔍 Search</button>
+            </div>
+
+            <hr>
+
+        <!-- Table -->
+
+            <div class="table-responsive">
+                <table id="marketTable" class="table table-bordered table-hover">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Crop</th>
+                            <th>Variety</th>
+                            <th>Market</th>
+                            <th>Min Price</th>
+                            <th>Max Price</th>
+                            <th>Modal Price</th>
+                            <th>Unit</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                <tbody>
+
+                    <tr>
+                        <td>Rice</td>
+                        <td>Basmati</td>
+                        <td>Ranchi</td>
+                        <td>₹2400</td>
+                        <td>₹2600</td>
+                        <td>₹2500</td>
+                        <td>Quintal</td>
+                        <td>21-07-2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Rice</td>
+                        <td>Local</td>
+                        <td>Bokaro</td>
+                        <td>₹2100</td>
+                        <td>₹2300</td>
+                        <td>₹2200</td>
+                        <td>Quintal</td>
+                        <td>21-07-2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Rice</td>
+                        <td>Hybrid</td>
+                        <td>Dhanbad</td>
+                        <td>₹2250</td>
+                        <td>₹2450</td>
+                        <td>₹2350</td>
+                        <td>Quintal</td>
+                        <td>21-07-2026</td>
+                    </tr>
+
+                </tbody>
+
+             </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-------Summery Card----->
+    <hr class="my-4">
+
+    <h4 class="mb-3">
+    📊 Market Summary
+    </h4>
+
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card border-success shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <h5 class="text-success">
+                        🌾 Total Records
+                    </h5>
+
+                    <h2 id="totalRecords">
+                        0
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card border-primary shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <h5 class="text-primary">
+                        💰 Highest Price
+                    </h5>
+
+                    <h2 id="highestPrice">
+                        ₹0
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card border-danger shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <h5 class="text-danger">
+                        📉 Lowest Price
+                    </h5>
+
+                    <h2 id="lowestPrice">
+                        ₹0
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card border-warning shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <h5 class="text-warning">
+                        📈 Average Price
+                    </h5>
+
+                    <h2 id="averagePrice">
+                        ₹0
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!----Top Price-->
+    <div class="card shadow mt-4">
+
+        <div class="card-header bg-success text-white">
+
+            <h4 class="mb-0">
+                🏆 Top 5 Markets Today
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div id="topMarketsCards">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================
+        Compare Market Prices
+    =========================== -->
+
+    <div class="card shadow mt-4">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4 class="mb-0">📊 Compare Market Prices</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <!-- Market 1 -->
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">
+                        Market 1
+                    </label>
+
+                    <select class="form-select" id="market1">
+
+                        <option value="">Select Market</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Market 2 -->
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">
+                        Market 2
+                    </label>
+
+                    <select class="form-select" id="market2">
+
+                        <option value="">Select Market</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Market 3 -->
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">
+                        Market 3
+                    </label>
+
+                    <select class="form-select" id="market3">
+
+                        <option value="">Select Market</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="text-center">
+
+                <button
+                    class="btn btn-success px-4"
+                    id="compareBtn">
+
+                    Compare Markets
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+     
+    <!-----AI Recomendation-----
+    <div class="card shadow mt-4" id="aiRecommendation">
+
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">🤖 AI Recommendation</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Current Market</label>
+                    <h5 id="currentMarket">-</h5>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Current Price</label>
+                    <h5 class="text-primary" id="currentPrice">₹0</h5>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Best Market</label>
+                    <h5 id="bestMarketAI">-</h5>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Highest Price</label>
+                    <h5 class="text-success" id="highestPriceAI">₹0</h5>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Price Difference</label>
+                    <h5 class="text-danger" id="priceDifference">₹0</h5>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Crop Quantity (Quintals)</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="cropQty"
+                        value="10"
+                        min="1">
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="fw-bold d-block">
+                        Calculate Profit
+                    </label>
+
+                    <button
+                        class="btn btn-success w-100"
+                        id="calculateProfit">
+
+                        Calculate
+
+                    </button>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="fw-bold">
+                        Estimated Extra Profit
+                    </label>
+
+                    <h4
+                        class="text-success"
+                        id="extraProfit">
+
+                        ₹0
+
+                    </h4>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div
+                class="alert alert-success text-center mb-0"
+                id="aiSuggestion">
+
+                🤖 AI Recommendation will appear here...
+
+            </div>
+
+        </div>
+
+    </div>
+    ------>
+    <!-- ==========================
+        Comparison Result
+    =========================== -->
+
+    <div
+    class="card shadow mt-4"
+    id="compareResult"
+    style="display:none;">
+
+        <div class="card-header bg-success text-white d-flex
+            justify-content-between align-item-center">
+
+            <h4 class="mb-0">
+
+                🏆 Comparison Result
+
+            </h4>
+            <button 
+                class="btn btn-sm btn-light" id="closeCompare">
+                ✖
+            </button>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="text-center">
+
+                <h5>Best Market</h5>
+
+                <h3 id="bestMarketName">
+
+                    -
+
+                </h3>
+
+                <h2
+                class="text-success"
+                id="bestMarketPrice">
+
+                    ₹0
+
+                </h2>
+
+            </div>
+
+            <hr>
+
+            <div id="differenceList">
+
+            </div>
+
+        </div>
+        
+
+    </div>
+
+    <!-----AI Recomendation----->
+    <div class="card shadow mt-4" id="aiRecommendation">
+
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">🤖 AI Recommendation</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Current Market</label>
+                    <h5 id="currentMarket">-</h5>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Current Price</label>
+                    <h5 class="text-primary" id="currentPrice">₹0</h5>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Best Market</label>
+                    <h5 id="bestMarketAI">-</h5>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Highest Price</label>
+                    <h5 class="text-success" id="highestPriceAI">₹0</h5>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Price Difference</label>
+                    <h5 class="text-danger" id="priceDifference">₹0</h5>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold">Crop Quantity (Quintals)</label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        id="cropQty"
+                        value="10"
+                        min="1">
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="fw-bold d-block">
+                        Calculate Profit
+                    </label>
+
+                    <button
+                        class="btn btn-success w-100"
+                        id="calculateProfit">
+
+                        Calculate
+
+                    </button>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="fw-bold">
+                        Estimated Extra Profit
+                    </label>
+
+                    <h4
+                        class="text-success"
+                        id="extraProfit">
+
+                        ₹0
+
+                    </h4>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div
+                class="alert alert-success text-center mb-0"
+                id="aiSuggestion">
+
+                🤖 AI Recommendation will appear here...
+
+            </div>
+
+            <hr>
+
+            <h6 class="fw-bold">Reason</h6>
+
+            <p id="aiReason" class="text-muted mb-0">
+                    Waiting for AI analysis...
+            </p>
+
+        </div>
+    </div>
+    <!-- ========================================= -->
+    <!-- Best Selling Time -->
+    <!-- ========================================= -->
+
+    <div class="card shadow mt-4" id="bestSellingCard">
+
+        <div class="card-header bg-warning text-dark">
+            <h4 class="mb-0">⏰ Best Selling Time</h4>
+        </div>
+
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold"> Current Market Price</label>
+                        <h5 id="sellingCurrentPrice"> ₹0</h5>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold"> Expected Best Price</label>
+                        <h5 class="text-success"
+                            id="expectedPrice">₹0</h5>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold"> Market Trend</label>
+                        <h5 id="marketTrend">
+                            --
+                        </h5>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold"> Best Selling Time</label>
+
+                        <h5 class="text-primary"
+                            id="bestSellingTime">
+                            --
+                        </h5>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div
+                    class="alert alert-warning text-center"
+                    id="sellingAdvice">
+                    🤖 AI is analyzing the best selling time...
+                </div>
+            </div>
+        </div>
+
+           
+            
+
+    <!----------Chart----->
+    <hr class="my-5">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                 <h4>📈 Market Price Analytics</h4>
+            </div>
+                <div class="card-body">
+                    <canvas id="priceChart" height="100"></canvas>
+                </div>
+        </div>
+
+</div>
+<script>
+let selectedState = "";
+let selectedCrop = "";
+
+document.getElementById("state").addEventListener("change", function(){
+
+    let state = this.value;
+
+    fetch("/get_districts",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+
+        body:"state="+encodeURIComponent(state)
+
+    })
+
+    .then(response=>response.json())
+
+    .then(data=>{
+
+        let district=document.getElementById("district");
+
+        district.innerHTML="";
+
+        data.forEach(function(item){
+
+            district.innerHTML +=
+            `<option value="${item[0]}">${item[0]}</option>`;
+
+        });
+
+    });
+
+});
+
+// District → Crop
+
+document.getElementById("district").addEventListener("change", function(){
+
+    let state = document.getElementById("state").value;
+    let district = this.value;
+
+    fetch("/get_crops",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+
+        body:"state="+encodeURIComponent(state)+
+             "&district="+encodeURIComponent(district)
+
+    })
+
+    .then(res=>res.json())
+
+    .then(data=>{
+
+        let crop=document.getElementById("crop");
+
+        crop.innerHTML="";
+
+        data.forEach(function(item){
+
+            crop.innerHTML +=
+            `<option value="${item[0]}">${item[0]}</option>`;
+
+        });
+
+    });
+
+});
+
+let chart = null;
+// Search
+
+document.getElementById("searchBtn").addEventListener("click",function(){
+
+    let state=document.getElementById("state").value;
+    let district=document.getElementById("district").value;
+    let crop=document.getElementById("crop").value;
+ 
+    selectedState = state;
+    selectedCrop = crop;
+
+    fetch("/search_market",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+
+        body:
+        "state="+encodeURIComponent(state)+
+        "&district="+encodeURIComponent(district)+
+        "&crop="+encodeURIComponent(crop)
+
+    })
+
+    .then(res=>res.json())
+
+    .then(data=>{
+
+        let tbody=document.querySelector("#marketTable tbody");
+
+        tbody.innerHTML="";
+
+        data.forEach(function(row){
+
+            tbody.innerHTML += `
+            <tr>
+                <td>${row[0]}</td>
+                <td>${row[1]}</td>
+                <td>${row[2]}</td>
+                <td>₹${row[3]}</td>
+                <td>₹${row[4]}</td>
+                <td>₹${row[5]}</td>
+                <td>${row[6]}</td>
+                <td>${row[7]}</td>
+            </tr>`;
+        });
+
+        // Summary Calculation
+
+        let total = data.length;
+
+        let highest = 0;
+        let lowest = Number.MAX_VALUE;
+        let sum = 0;
+
+        data.forEach(function(row){
+
+            let price = Number(row[5]);   // modal_price
+
+            if(price > highest)
+                highest = price;
+
+            if(price < lowest)
+                lowest = price;
+
+            sum += price;
+
+        });
+
+        let average = total ? Math.round(sum / total) : 0;
+
+        document.getElementById("totalRecords").innerHTML = total;
+
+        document.getElementById("highestPrice").innerHTML = "₹" + highest;
+
+        document.getElementById("lowestPrice").innerHTML = "₹" + lowest;
+
+        document.getElementById("averagePrice").innerHTML = "₹" + average;
+
+        // ==========================
+        // Price Chart
+        // ==========================
+
+        let markets = [];
+        let prices = [];
+
+        data.forEach(function(row){
+
+            markets.push(row[2]);      // Market Name
+
+            prices.push(Number(row[5])); // Modal Price
+
+        });
+
+        if(chart){
+
+            chart.destroy();
+
+        }
+
+        const ctx = document.getElementById("priceChart").getContext("2d");
+
+        chart = new Chart(ctx,{
+
+            type:"line",
+
+            data:{
+
+                labels:markets,
+
+                datasets:[{
+
+                    label:"Modal Price",
+
+                    data:prices,
+
+                    borderWidth:3,
+
+                    fill:false,
+
+                    tension:0.4
+
+                }]
+
+            },
+
+            options:{
+
+                responsive:true,
+
+                plugins:{
+
+                    legend:{
+
+                        display:true
+
+                    }
+
+                },
+
+                scales:{
+
+                    y:{
+
+                        beginAtZero:false
+
+                    }
+
+                }
+
+            }
+
+        });
+        // ==========================
+        // Top 5 Markets
+        // ==========================
+           fetch("/top_markets",{
+
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":"application/x-www-form-urlencoded"
+                    },
+
+                    body:
+                    "state="+encodeURIComponent(state)+
+                    "&district="+encodeURIComponent(district)+
+                    "&crop="+encodeURIComponent(crop)
+
+                })
+
+                .then(res=>res.json())
+
+                .then(markets=>{
+
+                    let container = document.getElementById("topMarketsCards");
+
+                    container.innerHTML = "";
+
+                    markets.forEach(function(row,index){
+
+                        let medal="";
+                        let badge="";
+
+                        if(index==0){
+
+                            medal="🥇";
+                            badge=`<span class="badge bg-success">
+                                    Best Price Today
+                                </span>`;
+
+                        }
+
+                        else if(index==1){
+
+                            medal="🥈";
+
+                        }
+
+                        else if(index==2){
+
+                            medal="🥉";
+
+                        }
+
+                        else{
+
+                            medal="🏅";
+
+                        }
+
+                        container.innerHTML += `
+
+                        <div class="card border-0 shadow-sm mb-3">
+
+                            <div class="card-body d-flex justify-content-between align-items-center">
+
+                                <div>
+
+                                    <h5 class="mb-1">
+
+                                        ${medal} ${row[0]}
+
+                                    </h5>
+
+                                    ${badge}
+
+                                </div>
+
+                                <div class="text-end">
+
+                                    <h4 class="text-success">
+
+                                        ₹${row[1]}
+
+                                    </h4>
+
+                                    <small class="text-muted">
+
+                                        Modal Price
+
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        `;
+
+                    });
+
+                });
+                // ==========================
+                 // Load Markets in Dropdowns
+                // ==========================
+
+            fetch("/get_markets",{
+
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/x-www-form-urlencoded"
+                },
+
+                body:
+                "state="+encodeURIComponent(state)+
+
+                "&crop="+encodeURIComponent(crop)
+
+            })
+
+            .then(res=>res.json())
+
+            .then(markets=>{
+
+                let market1=document.getElementById("market1");
+                let market2=document.getElementById("market2");
+                let market3=document.getElementById("market3");
+
+                market1.innerHTML='<option value="">Select Market</option>';
+                market2.innerHTML='<option value="">Select Market</option>';
+                market3.innerHTML='<option value="">Select Market</option>';
+
+                markets.forEach(function(row){
+
+                    let option=`
+                    <option value="${row[0]}">
+                        ${row[0]}
+                    </option>`;
+
+                    market1.innerHTML+=option;
+                    market2.innerHTML+=option;
+                    market3.innerHTML+=option;
+
+                });
+
+            });
+            document.getElementById("closeCompare").addEventListener("click",function(){
+
+                document.getElementById("compareResult").style.display="none";
+
+                 });
+
+            // ==========================
+            // Compare Markets
+             // ==========================
+
+            document.getElementById("compareBtn").addEventListener("click",function(){
+
+                let market1=document.getElementById("market1").value;
+                let market2=document.getElementById("market2").value;
+                let market3=document.getElementById("market3").value;
+                
+                if(
+                        market1=="" ||
+                        market2=="" ||
+                        market3==""
+                    ){
+                        alert("Please select all 3 markets.");
+                        return;
+                    }
+
+                fetch("/compare_markets",{
+
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":"application/x-www-form-urlencoded"
+                    },
+
+                    body:
+
+                    "state="+encodeURIComponent(selectedState)+
+                    "&crop="+encodeURIComponent(selectedCrop)+
+                    "&market1="+encodeURIComponent(market1)+
+                    "&market2="+encodeURIComponent(market2)+
+                    "&market3="+encodeURIComponent(market3)
+
+                })
+
+                .then(res=>res.json())
+
+                .then(result=>{
+
+                    document.getElementById("compareResult").style.display="block";
+
+                    document.getElementById("bestMarketName").innerHTML=
+                    "📍 "+result.best_market.market;
+
+                    document.getElementById("bestMarketPrice").innerHTML=
+                    "₹"+result.best_market.price;
+
+                    let html="";
+
+                    result.difference.forEach(function(item){
+
+                        html+=`
+
+                        <div class="mb-3">
+
+                            <b>
+
+                            ${result.best_market.market}
+
+                            vs
+
+                            ${item.market}
+
+                            </b>
+
+                            <br>
+
+                            <span class="text-success">
+
+                            +₹${item.diff}
+
+                            </span>
+
+                        </div>
+
+                        `;
+
+                    });
+
+                    document.getElementById("differenceList").innerHTML=html;
+
+                });
+
+            });
+                
+            // =======================================
+           // AI Recommendation
+           // =======================================
+
+            fetch("/ai_recommendation",{
+
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/x-www-form-urlencoded"
+                },
+
+                body:
+
+                "state="+encodeURIComponent(state)+
+                "&district="+encodeURIComponent(district)+
+                "&crop="+encodeURIComponent(crop)
+
+            })
+
+            .then(res=>res.json())
+
+            .then(ai=>{
+
+                if(ai.status=="error")
+                    return;
+
+                document.getElementById("currentMarket").innerHTML =
+                "📍 " + ai.current_market;
+
+                document.getElementById("currentPrice").innerHTML =
+                "₹" + ai.current_price;
+
+                document.getElementById("bestMarketAI").innerHTML =
+                "📍 " + ai.best_market;
+
+                document.getElementById("highestPriceAI").innerHTML =
+                "₹" + ai.highest_price;
+
+                document.getElementById("priceDifference").innerHTML =
+                "₹" + ai.difference;
+
+                // Save Difference
+                document.getElementById("calculateProfit")
+                        .setAttribute("data-diff",ai.difference);
+
+            });
+
+            // Selling Time
+            fetch("/best_selling_time",{
+
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/x-www-form-urlencoded"
+                },
+
+                body:
+
+                "state="+encodeURIComponent(state)+
+                "&crop="+encodeURIComponent(crop)
+
+            })
+
+            .then(res=>res.json())
+
+            .then(result=>{
+
+                document.getElementById("sellingCurrentPrice").innerHTML =
+                "₹"+result.current_price;
+
+                document.getElementById("marketTrend").innerHTML =
+                result.trend;
+
+                document.getElementById("bestSellingTime").innerHTML =
+                result.time;
+
+                document.getElementById("expectedPrice").innerHTML =
+                "₹"+result.expected_price;
+
+                document.getElementById("sellingAdvice").innerHTML =
+                result.advice;
+
+            });
+
+    });
+
+       
+});
+
+// =======================================
+// Calculate Profit
+// =======================================
+
+document.getElementById("calculateProfit")
+.addEventListener("click",function(){
+
+    let quantity =
+    document.getElementById("cropQty").value;
+
+    let difference =
+    this.getAttribute("data-diff");
+
+    fetch("/calculate_profit",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+
+        body:
+
+        "difference="+difference+
+        "&quantity="+quantity
+
+    })
+
+    .then(res=>res.json())
+
+    .then(result=>{
+
+        document.getElementById("extraProfit").innerHTML =
+        "₹"+result.profit;
+
+        document.getElementById("aiSuggestion").innerHTML =
+        result.suggestion;
+
+        document.getElementById("aiSuggestion").innerHTML =
+        result.suggestion;
+
+        document.getElementById("aiReason").innerHTML =
+        result.reason;
+
+    });
+
+});
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+
+</html>
